@@ -1,0 +1,105 @@
+version: '3.8'
+services:
+  full_master:
+    build:
+      context: ..
+      dockerfile: simulacion/Dockerfile
+    hostname: full_master
+    ports:
+    - 9333:9333
+    - 8080:8080
+    environment:
+    - NODE_TYPE=FULL
+    - P2P_PORT=9333
+    - API_PORT=8080
+    - SEEDS=["198.168.0.172:9333"]
+  full_backup:
+    build:
+      context: ..
+      dockerfile: simulacion/Dockerfile
+    hostname: full_backup
+    ports:
+    - 9334:9334
+    - 8081:8081
+    environment:
+    - NODE_TYPE=FULL
+    - P2P_PORT=9334
+    - API_PORT=8081
+    - SEEDS=["full_master:9333"]
+    depends_on:
+    - full_master
+  light_1:
+    build:
+      context: ..
+      dockerfile: simulacion/Dockerfile
+    hostname: light_1
+    ports:
+    - 9335:9335
+    - 8082:8082
+    environment:
+    - NODE_TYPE=LIGHT
+    - P2P_PORT=9335
+    - API_PORT=8082
+    - SEEDS=["full_master:9333"]
+    depends_on:
+    - full_master
+  light_2:
+    build:
+      context: ..
+      dockerfile: simulacion/Dockerfile
+    hostname: light_2
+    ports:
+    - 9336:9336
+    - 8083:8083
+    environment:
+    - NODE_TYPE=LIGHT
+    - P2P_PORT=9336
+    - API_PORT=8083
+    - SEEDS=["full_master:9333"]
+    depends_on:
+    - full_master
+  miner_1:
+    build:
+      context: ..
+      dockerfile: simulacion/Dockerfile
+    hostname: miner_1
+    ports:
+    - 9337:9337
+    - 8084:8084
+    environment:
+    - NODE_TYPE=MINER
+    - P2P_PORT=9337
+    - API_PORT=8084
+    - SEEDS=["full_master:9333"]
+    depends_on:
+    - full_master
+  miner_2:
+    build:
+      context: ..
+      dockerfile: simulacion/Dockerfile
+    hostname: miner_2
+    ports:
+    - 9338:9338
+    - 8085:8085
+    environment:
+    - NODE_TYPE=MINER
+    - P2P_PORT=9338
+    - API_PORT=8085
+    - SEEDS=["full_master:9333"]
+    depends_on:
+    - full_master
+  miner_3:
+    build:
+      context: ..
+      dockerfile: simulacion/Dockerfile
+    hostname: miner_3
+    ports:
+    - 9339:9339
+    - 8086:8086
+    environment:
+    - NODE_TYPE=MINER
+    - P2P_PORT=9339
+    - API_PORT=8086
+    - SEEDS=["full_master:9333"]
+    depends_on:
+    - full_master
